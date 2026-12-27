@@ -32,3 +32,17 @@ class NetworkMetrics:
             return 0
 
         return total_degree / number_of_nodes
+
+    
+    # Calculate network density
+    def network_density(self):
+
+        number_of_nodes = self.network.count_nodes()
+        number_of_edges = self.network.count_connections()
+
+        if number_of_nodes < 2:
+            return 0
+
+        maximum_edges = number_of_nodes * (number_of_nodes - 1) / 2
+
+        return number_of_edges / maximum_edges
