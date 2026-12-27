@@ -60,3 +60,53 @@ class ConnectivityAnalyzer:
                         stack.append(neighbour)
 
         return traversal_order
+
+    
+    # Check whether one node can reach another
+    def is_reachable(self, start_node, target_node):
+
+        if (start_node not in self.network.adjacency_list or
+                target_node not in self.network.adjacency_list):
+            return False
+
+        if start_node == target_node:
+            return True
+
+        visited = set()
+        queue = deque([start_node])
+
+        visited.add(start_node)
+
+        while queue:
+
+            current_node = queue.popleft()
+
+            for neighbour in self.network.adjacency_list[current_node]:
+
+                if neighbour == target_node:
+                    return True
+
+                if neighbour not in visited:
+                    visited.add(neighbour)
+                    queue.append(neighbour)
+
+        return False
+
+    
+    # Find all connected components
+    def connected_components(self):
+
+        visited = set()
+        components = []
+
+        for node in self.network.adjacency_list:
+
+            if node not in visited:
+
+                component = self.bfs(node)
+
+                components.append(component)
+
+                visited.update(component)
+
+        return components
