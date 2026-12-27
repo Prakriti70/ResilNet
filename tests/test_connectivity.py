@@ -113,6 +113,34 @@ def test_connected_components():
     print("Connected components test passed!")
 
 
+def test_isolated_nodes():
+
+    network = Network()
+
+    network.add_node("A")
+    network.add_node("B")
+    network.add_node("C")
+    network.add_node("D")
+    network.add_node("E")
+
+    network.add_connection("A", "B")
+    network.add_connection("B", "C")
+
+    network.add_connection("D", "E")
+
+    # Add an isolated node
+    network.add_node("F")
+
+    analyzer = ConnectivityAnalyzer(network)
+
+    result = analyzer.find_isolated_nodes()
+
+    assert result == ["F"]
+
+    print("Isolated nodes test passed!")
+
+
+
 
 
 if __name__ == "__main__":
@@ -120,3 +148,4 @@ if __name__ == "__main__":
     test_dfs()
     test_reachability()
     test_connected_components()
+    test_isolated_nodes()

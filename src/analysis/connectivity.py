@@ -110,3 +110,16 @@ class ConnectivityAnalyzer:
                 visited.update(component)
 
         return components
+
+    
+    # Find all isolated nodes
+    def find_isolated_nodes(self):
+
+        isolated_nodes = []
+
+        for node in self.network.adjacency_list:
+
+            if self.network.node_degree(node) == 0:
+                isolated_nodes.append(node)
+
+        return isolated_nodes
