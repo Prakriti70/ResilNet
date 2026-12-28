@@ -30,8 +30,10 @@ class FailureAnalyzer:
             )
         }
     
-    # Compare network metrics before and after a failure
+        # Analyze the impact of a node failure
     def analyze_node_failure(self, node):
+
+        self.simulator.reset()
 
         before = self.calculate_metrics(self.network)
 
@@ -45,6 +47,88 @@ class FailureAnalyzer:
         )
 
         return {
-            "before": before,
-            "after": after
-        }
+    "before": before,
+    "after": after,
+    "percentage_change": self.calculate_percentage_change(
+        before, after
+    )
+}
+
+    # Analyze the impact of a connection failure
+    def analyze_connection_failure(self, node1, node2):
+
+        self.simulator.reset()
+
+        before = self.calculate_metrics(self.network)
+
+        success = self.simulator.fail_connection(node1, node2)
+
+        if not success:
+            return None
+
+        after = self.calculate_metrics(
+            self.simulator.simulated_network
+        )
+
+        return {
+    "before": before,
+    "after": after,
+    "percentage_change": self.calculate_percentage_change(
+        before, after
+    )
+}
+        # Calculate percentage change in network metrics
+    def calculate_percentage_change(self, before, after):
+
+        changes = {}
+
+        for metric in before:
+
+            old_value = before[metric]
+            new_value = after[metric]
+
+            # Skip dictionary-based metrics
+            if isinstance(old_value, dict):
+                continue
+
+            # Avoid division by zero
+            if old_value == 0:
+                changes[metric] = None
+                continue
+
+            percentage = (
+                (new_value - old_value) / old_value
+            ) * 100
+
+            changes[metric] = round(percentage, 2)
+
+        return changes
+
+        # Calculate percentage change in network metrics
+    def calculate_percentage_change(self, before, after):
+
+        changes = {}
+
+        for metric in before:
+
+            old_value = before[metric]
+            new_value = after[metric]
+
+            # Skip dictionary-based metrics
+            if isinstance(old_value, dict):
+                continue
+
+            # Avoid division by zero
+            if old_value == 0:
+                changes[metric] = None
+                continue
+
+            percentage = (
+                (new_value - old_value) / old_value
+            ) * 100
+
+            changes[metric] = round(percentage, 2)
+
+        return changes
+
+    
