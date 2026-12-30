@@ -130,5 +130,98 @@ class FailureAnalyzer:
             changes[metric] = round(percentage, 2)
 
         return changes
+        # Analyze multiple connection failures
+    def analyze_multiple_connection_failures(self, connections):
+
+        self.simulator.reset()
+
+        before = self.calculate_metrics(self.network)
+
+        for node1, node2 in connections:
+
+            success = self.simulator.fail_connection(node1, node2)
+
+            if not success:
+                self.simulator.reset()
+                return None
+
+        after = self.calculate_metrics(
+            self.simulator.simulated_network
+        )
+
+        return {
+            "before": before,
+            "after": after,
+            "percentage_change": self.calculate_percentage_change(
+                before, after
+            )
+        }
+
+        # Analyze multiple node failures
+    def analyze_multiple_node_failures(self, nodes):
+
+        self.simulator.reset()
+
+        before = self.calculate_metrics(self.network)
+
+        for node in nodes:
+
+            success = self.simulator.fail_node(node)
+
+            if not success:
+                self.simulator.reset()
+                return None
+
+        after = self.calculate_metrics(
+            self.simulator.simulated_network
+        )
+
+        return {
+            "before": before,
+            "after": after,
+            "percentage_change": self.calculate_percentage_change(
+                before, after
+            )
+        }
+
+        # Analyze combined node and connection failures
+    def analyze_combined_failures(self, nodes=None, connections=None):
+
+        self.simulator.reset()
+
+        before = self.calculate_metrics(self.network)
+
+        nodes = nodes or []
+        connections = connections or []
+
+        # Apply node failures
+        for node in nodes:
+
+            success = self.simulator.fail_node(node)
+
+            if not success:
+                self.simulator.reset()
+                return None
+
+        # Apply connection failures
+        for node1, node2 in connections:
+
+            success = self.simulator.fail_connection(node1, node2)
+
+            if not success:
+                self.simulator.reset()
+                return None
+
+        after = self.calculate_metrics(
+            self.simulator.simulated_network
+        )
+
+        return {
+            "before": before,
+            "after": after,
+            "percentage_change": self.calculate_percentage_change(
+                before, after
+            )
+        }
 
     
